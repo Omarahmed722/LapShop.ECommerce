@@ -44,7 +44,7 @@ Repository: [github.com/Omarahmed722/LapShop.ECommerce](https://github.com/Omara
 The solution (`LapShop.slnx`) is split into three projects:
 
 - **`Domains`** - the persistence model: entity classes for the tables (`TbItem`, `TbCategory`, `TbItemType`, `TbO`, `TbItemImage`, `TbItemDiscount`, `TbCustomer`, `TbSalesInvoice`, `TbSalesInvoiceItem`, `TbPurchaseInvoice`, `TbPurchaseInvoiceItem`, `TbSupplier`, `TbCashTransacion`, `TbBusinessInfo`, `TbSlider`, `TbSettings`) and read-only classes for the database views (`VwItem`, `VwItemCategory`, `VwItemsOutOfInvoice`, `VwSalesInvoice`).
-- **`BLL`** - the business layer: the `LapShopContext` (EF Core `IdentityDbContext<AppUser>` with the Fluent API mapping, indexes and relationships), the Identity types `AppUser` and `ApplicationRole`, the service interfaces and their implementations (`ICategories`, `Iitems`, `IitemTypes`, `IOs`, `IItemImages`, `ISalesInvoice`, `ISalesInvoiceItems`), the DI registration (`AddBussinesInBll`) and the EF Core migrations.
+- **`ClassLibrary1`** - the business layer (the project file is `BLL.csproj`, and the namespaces inside it are `BLL`, `BLL.BL` and `BLL.Common`): the `LapShopContext` (EF Core `IdentityDbContext<AppUser>` with the Fluent API mapping, indexes and relationships), the Identity types `AppUser` and `ApplicationRole`, the service interfaces and their implementations (`ICategories`, `Iitems`, `IitemTypes`, `IOs`, `IItemImages`, `ISalesInvoice`, `ISalesInvoiceItems`), the DI registration (`AddBussinesInBll`) and the EF Core migrations.
 - **`LapShop`** - the web application: MVC controllers and Razor views, the `admin` area, the API controllers, `Program.cs` wiring (EF Core, Identity, JWT, Swagger, session), and the static assets under `wwwroot`.
 
 Requests flow as controller -> business service interface -> `LapShopContext` -> SQL Server. Views read from the `Vw*` view classes for display and use the `Tb*` entities for writes. Deletes are soft: records are flagged through `CurrentState` instead of being removed.
@@ -53,7 +53,7 @@ Requests flow as controller -> business service interface -> `LapShopContext` ->
 
 The model is mapped to a SQL Server database named `LapShop`, with the tables above plus the four views used for reads (`VwItems`, `VwItemCategories`, `VwItemsOutOfInvoice`, `VwSalesInvoices`). Identity tables (`AspNetUsers`, `AspNetRoles`, and the related tables) are added by `IdentityDbContext<AppUser>`, with `FirstName` and `LastName` on the user and `RolePermissions` on the role.
 
-Three migrations are included in the `BLL` project: `AddSettings`, `AspNetUsers` and `UserFelid`.
+Three migrations are included in the `ClassLibrary1` project: `AddSettings`, `AspNetUsers` and `UserFelid`.
 
 ## API endpoints
 
@@ -112,7 +112,7 @@ Change `Server` to your own instance name.
 The context is mapped to an existing database schema, so the `Tb*` tables and the four `Vw*` views need to exist in the `LapShop` database first. The included migrations then cover the Identity tables and the settings changes:
 
 ```bash
-dotnet ef database update --project BLL --startup-project LapShop
+dotnet ef database update --project ClassLibrary1 --startup-project LapShop
 ```
 
 **5. Create the roles**
@@ -136,7 +136,7 @@ The HTTP profile listens on `http://localhost:5197` (HTTPS on `https://localhost
 ```
 LapShop.ECommerce/
 ├── Domains/                     Entity and view classes (Tb*, Vw*)
-├── BLL/                         Business layer
+├── ClassLibrary1/               Business layer (BLL.csproj)
 │   ├── BL/                      Service interfaces and implementations
 │   ├── Common/                  DI registration (AddBussinesInBll)
 │   ├── Global/                  Global usings
