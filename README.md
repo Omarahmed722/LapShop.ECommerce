@@ -76,34 +76,17 @@ The point of the project is the layering: presentation, business logic and persi
 Three projects, one direction of dependency: the web project references the business layer, and the business layer references the domain model. Nothing points back.
 
 ```mermaid
-flowchart TB
-    Browser(["Browser"])
-
-    subgraph Web["LapShop (ASP.NET Core 8 MVC)"]
-        Views["Razor views<br/>storefront and admin area"]
-        Controllers["Controllers<br/>MVC · Admin · API"]
-        Views --> Controllers
-    end
-
-    subgraph Business["BLL (business layer)"]
-        Services["Services<br/>ICategories · Iitems · IitemTypes · IOs<br/>IItemImages · ISalesInvoice · ISalesInvoiceItems"]
-        Context["LapShopContext<br/>EF Core · Identity"]
-        Services --> Context
-    end
-
-    subgraph Model["Domains"]
-        Entities["Tb* entities · Vw* read models"]
-    end
-
-    Browser --> Views
-    Controllers --> Services
-    Context --> Entities
-    Context --> SQL[("SQL Server · LapShop")]
+flowchart TD
+    Browser["Browser"] --> Web["ASP.NET Core MVC"]
+    Web --> Services["Business services"]
+    Services --> DbContext["DbContext"]
+    DbContext --> Sql[("SQL Server")]
+    Domain["Domain models"] -.-> DbContext
 ```
 
 **Request flow.** A controller takes the request, calls a service through its interface, and the service talks to `LapShopContext`. Reads for display go through the `Vw*` classes, which map to database views that already join what a page needs; writes go through the `Tb*` entities.
 
-**Services** are registered in one place, `AddBussinesInBll()` in `Common/ModularBussinesLogicLayer.cs`, which also configures Identity (password rules, unique email) and the application cookie (login path, access denied path, 12-hour sliding expiry).
+**Services** are `ICategories`, `Iitems`, `IitemTypes`, `IOs`, `IItemImages`, `ISalesInvoice` and `ISalesInvoiceItems`, each an interface plus a `Cls*` implementation. They are registered in one place, `AddBussinesInBll()` in `Common/ModularBussinesLogicLayer.cs`, which also configures Identity (password rules, unique email) and the application cookie (login path, access denied path, 12-hour sliding expiry).
 
 **Deletes are soft.** A record is flagged by setting `CurrentState` to `0`, and every read filters on `CurrentState == 1`.
 
