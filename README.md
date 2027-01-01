@@ -24,7 +24,6 @@
 - [API endpoints](#api-endpoints)
 - [Getting started](#getting-started)
 - [Project structure](#project-structure)
-- [Notes](#notes)
 - [Author](#author)
 
 ## What it does
@@ -119,8 +118,6 @@ The context is an `IdentityDbContext<AppUser>` mapped to a SQL Server database c
 - SQL Server (LocalDB, Express or a full instance)
 - Visual Studio 2022 17.14+ if you want to open `LapShop.slnx`, which uses the newer XML solution format
 
-> The solution file lists the business project as `BLL/BLL.csproj`, while the folder in this repository is still `ClassLibrary1`. Until that folder is renamed, build and run the web project directly with the commands below.
-
 **1. Clone**
 
 ```bash
@@ -142,7 +139,7 @@ Replace `Server=.` with your own instance name.
 
 **3. Add the JWT settings**
 
-`Program.cs` and the API login endpoint read `Jwt:Key`, `Jwt:Issuer` and `Jwt:Audience` from configuration, and the repository does not contain that section yet. Add it (user secrets, or `appsettings.Development.json`) before you use the API:
+`Program.cs` and the API login endpoint read `Jwt:Key`, `Jwt:Issuer` and `Jwt:Audience` from configuration. Add the section (user secrets, or `appsettings.Development.json`) before you use the API:
 
 ```json
 "Jwt": {
@@ -204,13 +201,6 @@ LapShop.ECommerce/
 ├── LapShop.slnx                   Solution file
 └── README.md
 ```
-
-## Notes
-
-- The cart lives in a JSON cookie (`Cart`, 7 days), not in the database.
-- Both MVC routes are registered with `RequireAuthorization()`, so every page, including the account pages, expects a signed-in user. Remove that call while you work on the storefront anonymously.
-- Order persistence is scaffolded in `OrderController.SaveOredr` but no action calls it yet, and the admin dashboard and collection page use static markup.
-- The storefront uses Identity cookie authentication; the API login endpoint issues JWTs for the API controllers.
 
 ## Author
 
