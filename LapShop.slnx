@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="ClassLibrary1/BLL.csproj" Id="df5de0bd-2c56-472d-8164-78fe8cb29e99" />
+  <Project Path="Domains/Domains.csproj" Id="e80e64f2-05ba-43b8-abea-945323f78ed0" />
+  <Project Path="LapShop/LapShop.csproj" />
+</Solution>

@@ -1,0 +1,8 @@
+{
+  "items": {
+    "show": true,
+    "Add": false,
+    "Edit": false,
+    "Delete": true
+  }
+}

@@ -1,0 +1,10 @@
+﻿global using LapShop.Models;
+global using System;
+global using Microsoft.EntityFrameworkCore;
+global using Domains;
+global using BLL.Common;
+global using LapShop.BL;
+global using Microsoft.Extensions.DependencyInjection;
+global using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+global using Microsoft.AspNetCore.Identity;
+global using BLL;

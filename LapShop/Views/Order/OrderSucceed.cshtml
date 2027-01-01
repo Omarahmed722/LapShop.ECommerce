@@ -1,0 +1,98 @@
+﻿@{
+    Layout = null;
+    ViewData["Title"] = "تم الطلب بنجاح";
+}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@500;700&display=swap">
+    <style>
+            :root {
+                --bg: #eef3f1;
+                --ink: #12261f;
+                --ok: #1f7a5a;
+                --ok-soft: #dff2ea;
+            }
+
+            @@media (prefers-color-scheme: dark) {
+                :root {
+                    --bg: #0f1b17;
+                    --ink: #e8f1ed;
+                    --ok: #4cc79b;
+                    --ok-soft: #1b3a2e;
+                }
+            }
+
+            * {
+                box-sizing: border-box;
+            }
+
+            html, body {
+                height: 100%;
+                margin: 0;
+            }
+
+            body {
+                background: var(--bg);
+                color: var(--ink);
+                font-family: "IBM Plex Sans Arabic", Tahoma, Arial, sans-serif;
+                display: grid;
+                place-items: center;
+                text-align: center;
+            }
+
+            .tick {
+                width: 96px;
+                height: 96px;
+                margin: 0 auto 20px;
+                border-radius: 50%;
+                background: var(--ok-soft);
+                display: grid;
+                place-items: center;
+            }
+
+                .tick svg {
+                    width: 48px;
+                    height: 48px;
+                    stroke: var(--ok);
+                    fill: none;
+                    stroke-width: 3;
+                    stroke-linecap: round;
+                    stroke-linejoin: round;
+                    stroke-dasharray: 40;
+                    stroke-dashoffset: 40;
+                    animation: draw 0.6s 0.2s ease forwards;
+                }
+
+            @@keyframes draw {
+                to {
+                    stroke-dashoffset: 0;
+                }
+            }
+
+            @@media (prefers-reduced-motion: reduce) {
+                .tick svg {
+                    animation: none;
+                    stroke-dashoffset: 0;
+                }
+            }
+
+            h1 {
+                margin: 0;
+                font-size: 2rem;
+                font-weight: 700;
+            }
+    </style>
+</head>
+<body>
+    <main>
+        <div class="tick">
+            <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+        </div>
+        <h1>@ViewData["Title"]</h1>
+    </main>
+</body>
+</html>

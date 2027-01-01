@@ -1,0 +1,16 @@
+﻿global using Domains;
+global using LapShop.Models;
+global using LapShop.BL;
+global using LapShop.ModelVM;
+global using BLL.Common;
+global using Microsoft.EntityFrameworkCore;
+global using BLL;
+global using Microsoft.AspNetCore.Mvc;
+global using Newtonsoft.Json;
+global using Microsoft.AspNetCore.Http;
+global using LapShop.Utilites;
+global using System.ComponentModel.DataAnnotations;
+global using Microsoft.AspNetCore.Identity;
+global using Microsoft.AspNetCore.Authorization;
+global using Microsoft.AspNetCore.Mvc.Filters;
+global using LapShop.Filter;
